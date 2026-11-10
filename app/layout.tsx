@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     'https://abhishek-majumdar-portfolio.amaju2005.chatgpt.site',
   ),
-  title: 'Abhishek Majumdar | Startups, Venture & Storytelling',
+  title: 'Abhishek Majumdar | Building, Researching & Writing',
   description:
-    'Abhishek Majumdar is a Finance Transformation Analyst at Deloitte who builds, researches, and writes about startups, venture capital, social impact, and storytelling.',
+    'Abhishek Majumdar tests ideas, studies how businesses earn belief, and writes down what he learns.',
   openGraph: {
-    title: 'Abhishek Majumdar | Startups, Venture & Storytelling',
+    title: 'Abhishek Majumdar | Building, Researching & Writing',
     description:
-      'Exploring how interesting businesses get built through founder experiments, venture research, social impact work, and storytelling.',
+      'Testing ideas, studying how businesses earn belief, and writing down what I learn.',
     type: 'website',
     images: [
       {
@@ -24,9 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Abhishek Majumdar | Startups, Venture & Storytelling',
+    title: 'Abhishek Majumdar | Building, Researching & Writing',
     description:
-      'Exploring how interesting businesses get built through founder experiments, venture research, social impact work, and storytelling.',
+      'Testing ideas, studying how businesses earn belief, and writing down what I learn.',
     images: ['/og.png'],
   },
 };
@@ -38,7 +39,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

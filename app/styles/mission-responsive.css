@@ -1,0 +1,323 @@
+@media (max-width: 1180px) {
+  .mission-nav {
+    grid-template-columns: 160px 1fr 150px;
+  }
+
+  .mission-nav-links {
+    gap: 18px;
+  }
+
+  .mission-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 0.8fr);
+  }
+
+  .telemetry {
+    min-width: 160px;
+  }
+
+  .mission-body {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .flight-rail {
+    padding-inline: 18px;
+  }
+
+  .rail-rocket {
+    left: 44px;
+  }
+
+  .payload-layout,
+  .cockpit-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .payload-index {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .payload-index button:nth-child(2) {
+    border-right: 0;
+  }
+
+  .payload-index button {
+    border-right: 1px solid var(--line);
+  }
+
+  .cockpit-questions {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cockpit-questions button {
+    border-right: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 900px) {
+  .mission-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .mission-nav-links {
+    display: none;
+  }
+
+  .mission-hero {
+    grid-template-columns: 1fr;
+    min-height: 1050px;
+  }
+
+  .hero-copy {
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-right: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(4.4rem, 15vw, 7.8rem);
+  }
+
+  .mission-canvas {
+    min-height: 570px;
+  }
+
+  .mission-body {
+    display: block;
+  }
+
+  .flight-rail {
+    display: none;
+  }
+
+  .chapter {
+    min-height: auto;
+  }
+
+  .mission-footer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-footer > div {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .mission-nav {
+    min-height: 68px;
+    padding: 0 16px;
+  }
+
+  .mission-mark > span {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-contact {
+    min-height: 38px;
+    min-width: 120px;
+  }
+
+  .nav-contact span {
+    display: none;
+  }
+
+  .mission-hero {
+    min-height: 920px;
+    padding: 34px 18px 48px;
+  }
+
+  .overline {
+    margin-bottom: 32px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3.9rem, 18vw, 6.5rem);
+  }
+
+  .hero-deck {
+    max-width: 90%;
+    margin-top: 28px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .mission-canvas {
+    min-height: 470px;
+  }
+
+  .rocket-wrap {
+    left: 50%;
+    width: min(68%, 300px);
+  }
+
+  .orbit {
+    left: 50%;
+  }
+
+  .telemetry {
+    min-width: 145px;
+    padding: 10px;
+  }
+
+  .telemetry-one {
+    top: 13%;
+  }
+
+  .telemetry-two {
+    top: 50%;
+  }
+
+  .telemetry-three {
+    bottom: 4%;
+  }
+
+  .telemetry strong {
+    font-size: 0.57rem;
+  }
+
+  .hero-status {
+    right: 18px;
+    bottom: 16px;
+    left: 18px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-status span:last-child {
+    display: none;
+  }
+
+  .hero-status span:nth-child(2) {
+    text-align: right;
+  }
+
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 86px 18px;
+    scroll-margin-top: 68px;
+  }
+
+  .chapter-meta {
+    position: static;
+    grid-template-columns: 44px auto 1fr;
+    align-items: center;
+  }
+
+  .chapter-meta small {
+    justify-self: end;
+  }
+
+  .chapter-copy > h2 {
+    margin-bottom: 54px;
+    font-size: clamp(3rem, 14vw, 5.2rem);
+  }
+
+  .launchpad-columns,
+  .coordinate-strip,
+  .payload-card ul,
+  .contact-module {
+    grid-template-columns: 1fr;
+  }
+
+  .coordinate-strip {
+    gap: 1px;
+  }
+
+  .payload-index {
+    grid-template-columns: 1fr;
+  }
+
+  .payload-index button {
+    min-height: 72px;
+    border-right: 0;
+  }
+
+  .payload-card {
+    min-height: 540px;
+    padding: 24px;
+  }
+
+  .payload-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .payload-card h3 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .experiment-module {
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+  }
+
+  .module-arrow {
+    display: none;
+  }
+
+  .log-list article {
+    grid-template-columns: 38px 1fr;
+  }
+
+  .log-note {
+    grid-column: 2;
+  }
+
+  .cockpit-questions {
+    grid-template-columns: 1fr;
+  }
+
+  .cockpit-questions button {
+    min-height: 68px;
+    border-right: 0;
+  }
+
+  .cockpit-answer {
+    min-height: 400px;
+  }
+
+  .contact-module {
+    align-items: stretch;
+  }
+
+  .contact-module > a {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mission-footer {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 40px 18px;
+  }
+
+  .mission-footer > div {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

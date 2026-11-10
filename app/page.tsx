@@ -1,444 +1,465 @@
-import Image from 'next/image';
+'use client';
 
-const projects = [
-  {
-    number: '01',
-    name: 'HomePlate',
-    type: 'Founder · Consumer marketplace',
-    year: '2025 to now',
-    description:
-      'I am exploring whether home-cooked food can feel more personal, trustworthy, and worth returning to when the person behind it is part of the experience.',
-    details: [
-      '100+ customer and home-cook interviews',
-      '50+ early sign-ups',
-      '20K+ organic views from early storytelling',
-    ],
-    outcome: 'Building & validating',
-    action: 'Ask about HomePlate',
-    color: 'project-lime',
-  },
-  {
-    number: '02',
-    name: 'Buddy Up',
-    type: 'Founder’s Associate · Social impact',
-    year: '2024 / 2026',
-    description:
-      'I supported an accessibility-first social platform helping disabled people build meaningful friendships and relationships.',
-    details: [
-      'Helped develop the commercial model that generated its first £1,000 in grants',
-      'Grew its social-media following by 300%',
-      'Built the 2026 Tech Forum investment pitch in Mumbai for an ₹8 lakh funding ask',
-      'Incorporated accessibility features based on user feedback',
-    ],
-    outcome: 'Strategy, growth & narrative',
-    action: 'Ask about the work',
-    color: 'project-coral',
-  },
-  {
-    number: '03',
-    name: 'Founder & investor research',
-    type: 'Independent research · Consulting',
-    year: 'Ongoing',
-    description:
-      'I study how founders build conviction and how investors make decisions through company analysis, market maps, founder briefs, and direct conversations.',
-    details: [
-      '10 projects led for VC-backed businesses at Headstart Global',
-      'Research across food, AI, climate, deeptech and venture',
-      '9 personalised conversations generated 4 accepted meeting bookings',
-    ],
-    outcome: 'Evidence before opinion',
-    action: 'Compare notes',
-    color: 'project-sun',
-    longTitle: true,
-  },
-  {
-    number: '04',
-    name: 'Writing in public',
-    type: 'Newsletter · Podcast in development',
-    year: '2026 to now',
-    description:
-      'I use writing and interviews to understand how ambitious businesses get built, and what it feels like to try before the outcome is obvious.',
-    details: [
-      'Published the first essay, “The Potential Paradox”',
-      'Building a founder-and-investor interview format',
-      '722 Substack views in the first year',
-      'Grew the Substack from its first subscriber to 10',
-    ],
-    outcome: 'Learning where people can see it',
-    action: 'Read the Substack',
-    color: 'project-dark',
-    longTitle: true,
-    href: 'https://substack.com/@abhishekmaju',
-  },
-];
+import { useEffect, useRef, useState } from 'react';
 
-const experiments = [
-  {
-    number: '01',
-    name: 'Nutrition Logger',
-    status: 'Prototype stage',
-    description:
-      'A personal tool for tracking calories and protein, quickly adding meals, reviewing daily history, and exporting data. It is still at the prototype stage.',
-    detail: 'Personal tool',
-    action: 'Open the prototype',
-    href: 'https://nutrition-logger-9gzaaj3vg-amaju2005-ctrls-projects.vercel.app/',
-  },
-  {
-    number: '02',
-    name: 'Atomic Goals',
-    status: '50+ users in 2 days',
-    description:
-      'A goal-planning platform that turns ambitions into actionable phases, habits, and tasks. It reached 50+ users in the first two days after release.',
-    detail: 'Built with Base44',
-    action: 'Open Atomic Goals',
-    href: 'https://atomicgoals.base44.app',
-  },
-  {
-    number: '03',
-    name: 'Twenty',
-    status: 'Prototype · Currently developing',
-    description:
-      'A trust-first career relationship engine I am currently developing. Twenty turns a person’s experience and ambition into a shortlist of 20 people worth speaking to, then helps them draft thoughtful outreach they review before anything is sent. It is designed to replace a fragmented cold-outreach workflow across search, research, contact checks, writing, and follow-ups.',
-    detail: 'Career relationship tool',
-    action: 'Explore the prototype',
-    href: 'https://twenty-gamma-ten.vercel.app/',
-  },
-];
-
-const experience = [
-  {
-    period: '2026',
-    organisation: 'Deloitte',
-    role: 'Finance Transformation Analyst',
-    note: 'Joined the Technology & Transformation practice in Manchester after a 2025 Finance Transformation internship.',
-  },
-  {
-    period: '2025 to 2026',
-    organisation: 'Warwick Consulting Society',
-    role: 'President · Largest student consulting society in EMEA',
-    note: 'Led 1,000+ active members and an audience of 10,000+ social-media followers, securing £20,000 in sponsorships. Delivered the London Consulting Summit at The Shard for 140+ attendees with 15+ industry experts, 100% attendee satisfaction, and a 98% recommendation rate.',
-  },
-  {
-    period: 'Leadership',
-    organisation: 'Warwick Kickstart',
-    role: 'Startup Pitch Competition organiser',
-    note: 'Organised the Startup Pitch Competition at The Shard, connected to £500,000 in funding raised by participating startups. Increased applications fivefold to 500 and secured 10 major employers, including Jaguar Land Rover, IBM, and EY.',
-  },
-  {
-    period: '2024 to 2026',
-    organisation: 'Headstart Global',
-    role: 'Project Director',
-    note: 'Led 10 consulting projects for venture-backed businesses, managed four-person teams, delivered every project on time, and achieved 100% client retention.',
-  },
-  {
-    period: '2025',
-    organisation: 'Rival Technologies',
-    role: 'Growth & Development Intern',
-    note: 'Sourced and evaluated 12+ strategic partnerships across content creators, headset manufacturers, and developer communities.',
-  },
-  {
-    period: '2024',
-    organisation: 'Voiz Academy',
-    role: 'Summer Associate',
-    note: 'Built a lead-generation database of 100+ climate professionals, researched and pitched 10 partnership opportunities, and contributed to a 50% improvement in satisfaction and retention.',
-  },
-];
-
-const capabilities = [
-  'Founder & customer discovery',
-  'Venture & market research',
-  'Business model strategy',
-  'Pitch & narrative development',
-  'Community building',
-  'Writing & synthesis',
-];
+import {
+  cockpitQuestions,
+  experience,
+  experiments,
+  navigation,
+  projects,
+} from './mission-data';
+import { RocketSketch } from './rocket-sketch';
 
 export default function Home() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeStop, setActiveStop] = useState('launchpad');
+  const [selectedProject, setSelectedProject] = useState(0);
+  const [selectedQuestion, setSelectedQuestion] = useState(0);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const activeStopIndex = Math.max(
+    0,
+    navigation.findIndex((item) => item.id === activeStop),
+  );
+  const activeProject = projects[selectedProject];
+
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      const available =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const nextProgress = available > 0 ? window.scrollY / available : 0;
+      setScrollProgress(Math.min(1, Math.max(0, nextProgress)));
+      frame = 0;
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const sections = navigation
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveStop(visible.target.id);
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.2, 0.45] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    canvas.style.setProperty('--tilt-x', `${y * -7}deg`);
+    canvas.style.setProperty('--tilt-y', `${x * 9}deg`);
+    canvas.style.setProperty('--drift-x', `${x * 18}px`);
+    canvas.style.setProperty('--drift-y', `${y * 14}px`);
+  };
+
+  const resetPointer = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.style.setProperty('--tilt-x', '0deg');
+    canvas.style.setProperty('--tilt-y', '0deg');
+    canvas.style.setProperty('--drift-x', '0px');
+    canvas.style.setProperty('--drift-y', '0px');
+  };
+
   return (
-    <main>
-      <nav className="site-nav" aria-label="Primary navigation">
-        <a className="wordmark" href="#top" aria-label="Abhishek Majumdar, home">
-          AM<span className="wordmark-dot">•</span>
+    <main className="mission-site">
+      <div className="flight-progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${scrollProgress})` }} />
+      </div>
+
+      <nav className="mission-nav" aria-label="Primary navigation">
+        <a
+          className="mission-mark"
+          href="#top"
+          aria-label="Abhishek Majumdar, home"
+        >
+          <span>AM</span>
+          <small>FLIGHT 001</small>
         </a>
-        <p className="nav-note">
-          Founder in progress
-          <br />
-          learning in public
-        </p>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+        <div className="mission-nav-links">
+          {navigation.map((item) => (
+            <a
+              className={activeStop === item.id ? 'is-active' : undefined}
+              href={`#${item.id}`}
+              key={item.id}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
         <a
-          className="availability"
+          className="nav-contact"
           href="https://calendar.app.google/s9nLFUV84N37rw9n9"
           target="_blank"
           rel="noreferrer"
         >
-          <span aria-hidden="true" /> Book a conversation
+          Book a conversation <span aria-hidden="true">↗</span>
         </a>
       </nav>
 
-      <header className="hero page-shell" id="top">
-        <p className="eyebrow">Building · Researching · Writing</p>
-        <h1>
-          I&apos;m trying to understand how
-          <span className="hero-line">
-            <em>interesting businesses</em>
-          </span>
-          get built.
-        </h1>
-
-        <div className="hero-bottom">
-          <p className="hero-intro">
-            I&apos;m Abhishek, a Finance Transformation Analyst at Deloitte. I
-            build, research, and write about startups because I would rather
-            learn from being in the arena than comment from the sidelines.
+      <header className="mission-hero" id="top">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-copy">
+          <p className="overline">
+            Abhishek Majumdar · Building, researching, writing
           </p>
-          <a className="round-link" href="#work" aria-label="See selected work">
-            <span>See work</span>
-            <span className="round-link-arrow" aria-hidden="true">
-              ↓
-            </span>
-          </a>
-        </div>
-        <span className="hero-spark" aria-hidden="true">
-          ✦
-        </span>
-      </header>
-
-      <section className="work-section page-shell" id="work">
-        <div className="section-heading">
-          <p className="section-index">(01) / Selected work</p>
-          <h2>
-            The ideas I&apos;m building,
-            <br />
-            and the work teaching me how.
-          </h2>
-        </div>
-
-        <div className="project-list">
-          {projects.map((project) => (
-            <article className={`project-card ${project.color}`} key={project.name}>
-              <div className="project-meta">
-                <span>{project.number}</span>
-                <span>{project.type}</span>
-                <span>{project.year}</span>
-              </div>
-              <div className="project-body">
-                <h3 className={project.longTitle ? 'project-long-title' : undefined}>
-                  {project.name}
-                </h3>
-                <div className="project-story">
-                  <p>{project.description}</p>
-                  <ul>
-                    {project.details.map((detail) => (
-                      <li key={detail}>{detail}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="project-footer">
-                <span>{project.outcome}</span>
-                <a
-                  href={
-                    project.href ??
-                    `mailto:amaju2005@gmail.com?subject=${encodeURIComponent(project.name)}`
-                  }
-                  target={project.href ? '_blank' : undefined}
-                  rel={project.href ? 'noreferrer' : undefined}
-                >
-                  {project.action} <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        className="experiments-section page-shell"
-        id="experiments"
-        aria-labelledby="experiments-title"
-      >
-        <div className="experiments-heading">
-          <p className="section-index">(02) / Personal experiments</p>
-          <div>
-            <h2 id="experiments-title">Small tools. Real use. Early lessons.</h2>
-            <p>
-              I like building before I have every answer. These are personal
-              experiments, shared honestly at the stage they are in.
-            </p>
-          </div>
-        </div>
-        <div className="experiments-grid">
-          {experiments.map((experiment) => (
-            <article className="experiment-card" key={experiment.name}>
-              <div className="experiment-meta">
-                <span>{experiment.number}</span>
-                <span>{experiment.status}</span>
-              </div>
-              <div className="experiment-copy">
-                <p>{experiment.detail}</p>
-                <h3>{experiment.name}</h3>
-                <p>{experiment.description}</p>
-              </div>
-              <a href={experiment.href} target="_blank" rel="noreferrer">
-                {experiment.action} <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="about-section page-shell" id="about">
-        <div className="about-lead">
-          <p className="section-index">(03) / About</p>
-          <p className="about-kicker">Curious enough to ask. Restless enough to build.</p>
-        </div>
-        <div className="about-copy">
-          <h2>
-            I&apos;m drawn to people with the conviction to build something, and
-            the judgement to ask whether it <em>should exist.</em>
-          </h2>
-          <div className="about-columns">
-            <p>
-              I graduated with a 2:1 in Economics from Warwick after growing up
-              in Mumbai. Since then, I&apos;ve moved between early-stage startups, consulting,
-              community leadership, and my own experiments. I like messy
-              questions: what makes a marketplace work, where a business earns
-              its right to win, and why people care enough to come back.
-            </p>
-            <p>
-              Long term, I want to build and own meaningful businesses, most
-              likely somewhere around food, hospitality, or sport. Right now I
-              am collecting the skills, relationships, and judgement to do that
-              well, while sharing the honest version of what I learn.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <figure className="poster-section page-shell">
-        <Image
-          src="/og.png"
-          alt="Editorial profile poster for Abhishek Majumdar."
-          width={1733}
-          height={908}
-          sizes="(max-width: 1488px) calc(100vw - 48px), 1440px"
-        />
-        <figcaption>
-          <span>Profile poster</span>
-          <span>Builder · Researcher · Storyteller</span>
-        </figcaption>
-      </figure>
-
-      <section className="experience-section page-shell" aria-labelledby="experience-title">
-        <div className="experience-heading">
-          <p className="section-index">(04) / Selected experience</p>
-          <h2 id="experience-title">Learning across companies, communities, and stages.</h2>
-        </div>
-        <div className="experience-list">
-          {experience.map((item) => (
-            <article key={`${item.period}-${item.organisation}`}>
-              <span>{item.period}</span>
-              <h3>{item.organisation}</h3>
-              <div>
-                <strong>{item.role}</strong>
-                <p>{item.note}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="capabilities-section page-shell" aria-labelledby="capabilities-title">
-        <div>
-          <p className="section-index">(05) / How I work</p>
-          <h2 id="capabilities-title">Turning curiosity into useful evidence.</h2>
-        </div>
-        <ol className="capabilities-list">
-          {capabilities.map((capability, index) => (
-            <li key={capability}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <strong>{capability}</strong>
-              <span aria-hidden="true">↗</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="personal-section page-shell">
-        <p className="section-index">(06) / Currently</p>
-        <div className="personal-grid">
-          <h2>What I&apos;m trying to understand right now.</h2>
-          <div className="index-card">
-            <span>Building</span>
-            <p>What makes someone order from the same home cook twice?</p>
-            <small>HomePlate · 100+ customer and home-cook interviews</small>
-          </div>
-          <div className="index-card index-card-dark">
-            <span>Talking and writing</span>
-            <p>How do founders and investors form conviction?</p>
-            <small>Substack · 722 views in year one</small>
-          </div>
-          <div className="index-card index-card-outline">
-            <span>Testing</span>
-            <p>How much can a small personal tool teach me?</p>
-            <small>Atomic Goals · Twenty · Nutrition Logger</small>
-          </div>
-          <div className="index-card index-card-coral">
-            <span>Beyond work</span>
-            <p>Training for a half marathon, drumming, and finding great food.</p>
-            <small>Trinity Grade 4 drums · London · Mumbai</small>
-          </div>
-        </div>
-      </section>
-
-      <footer className="site-footer page-shell" id="contact">
-        <div className="footer-top">
-          <p className="section-index">(07) / Contact</p>
-          <p>Founder conversations and podcast appearances are welcome.</p>
-        </div>
-        <a
-          className="footer-email"
-          href="https://calendar.app.google/s9nLFUV84N37rw9n9"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Let&apos;s have a conversation.
-          <span aria-hidden="true">↗</span>
-        </a>
-        <div className="footer-bottom">
-          <p>Abhishek Majumdar</p>
-          <div>
-            <a
-              href="https://calendar.app.google/s9nLFUV84N37rw9n9"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Book a call ↗
+          <h1>
+            I build
+            <span>to learn.</span>
+          </h1>
+          <p className="hero-deck">
+            I test ideas, study how businesses earn belief, and write down what
+            I learn.
+          </p>
+          <div className="hero-actions">
+            <a className="primary-action" href="#launchpad">
+              See what I&apos;m building <span aria-hidden="true">↓</span>
             </a>
             <a
-              href="https://www.linkedin.com/in/abhishek-majumdar-5964a228a"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn ↗
-            </a>
-            <a
+              className="text-action"
               href="https://substack.com/@abhishekmaju"
               target="_blank"
               rel="noreferrer"
             >
-              Substack ↗
+              Read my Substack ↗
             </a>
-            <a href="mailto:amaju2005@gmail.com">Email ↗</a>
           </div>
-          <p>UK · India</p>
-          <a href="#top">Back to top ↑</a>
         </div>
+
+        <div
+          className="mission-canvas"
+          ref={canvasRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={resetPointer}
+        >
+          <div className="orbit orbit-one" aria-hidden="true" />
+          <div className="orbit orbit-two" aria-hidden="true" />
+          <div className="rocket-wrap">
+            <RocketSketch />
+          </div>
+          <div className="telemetry telemetry-one">
+            <span>Building now</span>
+            <strong>HomePlate · Twenty</strong>
+          </div>
+          <div className="telemetry telemetry-two">
+            <span>Curious about</span>
+            <strong>Food · Trust · Relationships</strong>
+          </div>
+          <div className="telemetry telemetry-three">
+            <span>Studying</span>
+            <strong>Founders · Markets · Conviction</strong>
+          </div>
+        </div>
+
+        <div className="hero-status">
+          <span>
+            <i /> Ideas in motion
+          </span>
+          <span>Scroll</span>
+          <span>Mumbai · Warwick · Manchester</span>
+        </div>
+      </header>
+
+      <section className="mission-body" aria-label="Portfolio mission">
+        <aside className="flight-rail" aria-label="Mission progress">
+          <p>FLIGHT PATH</p>
+          <div className="rail-line">
+            <span style={{ transform: `scaleY(${scrollProgress})` }} />
+          </div>
+          <div
+            className="rail-rocket"
+            style={{
+              top: `${12 + activeStopIndex * 18.5}%`,
+              transform: `translateY(-50%) rotate(${(activeStopIndex - 2) * 1.2}deg)`,
+            }}
+            aria-hidden="true"
+          >
+            <RocketSketch compact />
+          </div>
+          <ol>
+            {navigation.map((item, index) => (
+              <li
+                className={activeStop === item.id ? 'is-active' : undefined}
+                key={item.id}
+              >
+                <a href={`#${item.id}`}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+
+        <div className="mission-chapters">
+          <section className="chapter launchpad" id="launchpad">
+            <div className="chapter-meta">
+              <span>01</span>
+              <p>About</p>
+              <small>Questions, experiments, lessons</small>
+            </div>
+            <div className="chapter-copy">
+              <p className="chapter-kicker">From questions to experiments.</p>
+              <h2>I learn by building.</h2>
+              <div className="launchpad-columns">
+                <p>
+                  I grew up in Mumbai and studied Economics at Warwick. I keep
+                  returning to one question: what makes an idea worth building?
+                </p>
+                <p>
+                  I test ideas, speak to users, study markets, and write down
+                  what I learn. I care about how businesses earn belief, why
+                  people return, and what gives an idea the right to exist.
+                </p>
+              </div>
+              <div className="coordinate-strip">
+                <span>Notice the friction</span>
+                <span>Listen to the people living it</span>
+                <span>Build, learn, write it down</span>
+              </div>
+            </div>
+          </section>
+
+          <section className="chapter payload" id="payload">
+            <div className="chapter-meta">
+              <span>02</span>
+              <p>Projects</p>
+              <small>Selected work</small>
+            </div>
+            <div className="chapter-copy">
+              <p className="chapter-kicker">Selected work</p>
+              <h2>What I&apos;m building and learning from.</h2>
+              <div className="payload-layout">
+                <div
+                  className="payload-index"
+                  role="tablist"
+                  aria-label="Selected projects"
+                >
+                  {projects.map((project, index) => (
+                    <button
+                      className={
+                        selectedProject === index ? 'is-active' : undefined
+                      }
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedProject === index}
+                      aria-controls="project-panel"
+                      onClick={() => setSelectedProject(index)}
+                      key={project.name}
+                    >
+                      <span>{project.code}</span>
+                      <strong>{project.name}</strong>
+                      <i aria-hidden="true">
+                        {selectedProject === index ? '●' : '○'}
+                      </i>
+                    </button>
+                  ))}
+                </div>
+                <article
+                  className={`payload-card tone-${activeProject.tone}`}
+                  id="project-panel"
+                  role="tabpanel"
+                >
+                  <div className="payload-card-top">
+                    <span>{activeProject.type}</span>
+                    <span>{activeProject.signal}</span>
+                  </div>
+                  <h3>{activeProject.name}</h3>
+                  <p>{activeProject.description}</p>
+                  <ul>
+                    {activeProject.evidence.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  {activeProject.href ? (
+                    <a
+                      href={activeProject.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {activeProject.action} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span className="project-link-note">
+                      {activeProject.action}
+                    </span>
+                  )}
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section className="chapter workshop" id="workshop">
+            <div className="chapter-meta">
+              <span>03</span>
+              <p>Prototypes</p>
+              <small>Current experiments</small>
+            </div>
+            <div className="chapter-copy">
+              <p className="chapter-kicker">Current experiments</p>
+              <h2>Tools built around real problems.</h2>
+              <div className="experiment-stack">
+                {experiments.map((experiment, index) => (
+                  <a
+                    href={experiment.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="experiment-module"
+                    key={experiment.name}
+                  >
+                    <span className="experiment-number">0{index + 1}</span>
+                    <div>
+                      <small>
+                        {experiment.code} · {experiment.status}
+                      </small>
+                      <h3>{experiment.name}</h3>
+                      <p>{experiment.description}</p>
+                    </div>
+                    <span className="module-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="chapter flight-log" id="flight-log">
+            <div className="chapter-meta">
+              <span>04</span>
+              <p>Flight log</p>
+              <small>Experience</small>
+            </div>
+            <div className="chapter-copy">
+              <p className="chapter-kicker">Experience</p>
+              <h2>The work behind the building.</h2>
+              <div className="log-list">
+                {experience.map((item, index) => (
+                  <article key={`${item.organisation}-${item.date}`}>
+                    <span className="log-index">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="log-title">
+                      <small>{item.date}</small>
+                      <h3>{item.organisation}</h3>
+                    </div>
+                    <div className="log-note">
+                      <strong>{item.role}</strong>
+                      <p>{item.note}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="chapter transmission" id="transmission">
+            <div className="chapter-meta">
+              <span>05</span>
+              <p>Perspective</p>
+              <small>How I think</small>
+            </div>
+            <div className="chapter-copy">
+              <p className="chapter-kicker">A few direct answers</p>
+              <h2>How I think about building.</h2>
+              <div className="cockpit-panel">
+                <div className="cockpit-questions">
+                  {cockpitQuestions.map((item, index) => (
+                    <button
+                      type="button"
+                      className={
+                        selectedQuestion === index ? 'is-active' : undefined
+                      }
+                      aria-pressed={selectedQuestion === index}
+                      onClick={() => setSelectedQuestion(index)}
+                      key={item.question}
+                    >
+                      <span>Q{index + 1}</span>
+                      {item.question}
+                    </button>
+                  ))}
+                </div>
+                <div className="cockpit-answer" aria-live="polite">
+                  <span>ANSWER / Q{selectedQuestion + 1}</span>
+                  <p>{cockpitQuestions[selectedQuestion].answer}</p>
+                  <div className="answer-wave" aria-hidden="true">
+                    {Array.from({ length: 18 }, (_, index) => (
+                      <i
+                        key={index}
+                        style={{ height: `${18 + ((index * 13) % 42)}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="contact-module">
+                <div>
+                  <span>Get in touch</span>
+                  <h3>Have an idea worth discussing?</h3>
+                  <p>
+                    Founder conversations and podcast appearances are welcome.
+                  </p>
+                </div>
+                <a
+                  href="https://calendar.app.google/s9nLFUV84N37rw9n9"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Book a conversation <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <footer className="mission-footer">
+        <a className="footer-mark" href="#top">
+          AM / FLIGHT 001
+        </a>
+        <p>Builder · Researcher · Writer</p>
+        <div>
+          <a
+            href="https://www.linkedin.com/in/abhishek-majumdar-5964a228a"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="https://substack.com/@abhishekmaju"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Substack ↗
+          </a>
+          <a href="mailto:amaju2005@gmail.com">Email ↗</a>
+        </div>
+        <p>UK · India</p>
       </footer>
     </main>
   );

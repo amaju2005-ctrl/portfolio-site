@@ -1,0 +1,100 @@
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.28fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 86px);
+  min-height: 100svh;
+  padding: clamp(90px, 10vw, 160px) clamp(24px, 5vw, 82px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 76px;
+}
+
+.chapter-meta {
+  align-self: start;
+  display: grid;
+  gap: 10px;
+  position: sticky;
+  top: 120px;
+  font-size: 0.62rem;
+}
+
+.chapter-meta > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--lime);
+}
+
+.chapter-meta p,
+.chapter-meta small {
+  margin: 0;
+}
+
+.chapter-meta p {
+  color: var(--ivory);
+}
+
+.chapter-meta small {
+  color: var(--muted);
+  font-size: 0.55rem;
+}
+
+.chapter-copy {
+  min-width: 0;
+}
+
+.chapter-kicker {
+  margin: 0 0 28px;
+  color: var(--lime);
+  font-size: 0.65rem;
+}
+
+.chapter-copy > h2 {
+  max-width: 1040px;
+  margin: 0 0 clamp(60px, 7vw, 100px);
+  font-size: clamp(3.2rem, 6.8vw, 8.2rem);
+  font-weight: 650;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+
+.launchpad {
+  background: var(--space);
+}
+
+.launchpad-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 980px;
+}
+
+.launchpad-columns p {
+  margin: 0;
+  color: #ced4df;
+  font-size: clamp(1.06rem, 1.5vw, 1.35rem);
+  line-height: 1.52;
+  letter-spacing: -0.02em;
+}
+
+.coordinate-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 64px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.coordinate-strip span {
+  padding: 20px;
+  background: var(--space-soft);
+  font-family: var(--mono);
+  font-size: 0.61rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
