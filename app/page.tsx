@@ -165,8 +165,8 @@ export default function Home() {
             <strong>HomePlate · Twenty</strong>
           </div>
           <div className="telemetry telemetry-two">
-            <span>Curious about</span>
-            <strong>Food · Trust · Relationships</strong>
+            <span>Interested in</span>
+            <strong>Consumer · AI · Climate</strong>
           </div>
           <div className="telemetry telemetry-three">
             <span>Studying</span>
