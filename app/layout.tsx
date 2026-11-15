@@ -4,7 +4,9 @@ import './globals.css';
 
 import { SITE_URL } from './site-config';
 
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+  '93rgvPOVa9HXsbKBNZe4eGSfqnRRtXQJ-ODONtnlv1U';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
