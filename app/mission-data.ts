@@ -139,7 +139,7 @@ export const experience = [
   },
   {
     date: '2025',
-    organisation: 'Rival Technologies',
+    organisation: 'SOTA',
     role: 'Growth & Development Intern',
     note: 'Sourced and evaluated 12+ strategic partnerships across content creators, headset manufacturers, and developer communities.',
   },
