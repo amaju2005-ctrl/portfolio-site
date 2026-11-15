@@ -2,18 +2,39 @@ import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
+import { SITE_URL } from './site-config';
+
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    'https://abhishek-majumdar-portfolio.amaju2005.chatgpt.site',
-  ),
-  title: 'Abhishek Majumdar | Building, Researching & Writing',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Abhishek Majumdar | Startups, Products and Writing',
+    template: '%s | Abhishek Majumdar',
+  },
   description:
-    'Abhishek Majumdar tests ideas, studies how businesses earn belief, and writes down what he learns.',
+    'Abhishek Majumdar tests startup ideas, builds products including HomePlate and Twenty, and writes about startups, technology and markets.',
+  alternates: {
+    canonical: '/',
+  },
+  authors: [{ name: 'Abhishek Majumdar', url: SITE_URL }],
+  creator: 'Abhishek Majumdar',
+  keywords: [
+    'Abhishek Majumdar',
+    'startups',
+    'product building',
+    'HomePlate',
+    'Twenty',
+    'startup writing',
+  ],
   openGraph: {
-    title: 'Abhishek Majumdar | Building, Researching & Writing',
+    title: 'Abhishek Majumdar | Startups, Products and Writing',
     description:
-      'Testing ideas, studying how businesses earn belief, and writing down what I learn.',
+      'Testing startup ideas, building products, and writing about startups, technology and markets.',
     type: 'website',
+    url: '/',
+    siteName: 'Abhishek Majumdar',
+    locale: 'en_GB',
     images: [
       {
         url: '/og.png',
@@ -25,10 +46,29 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Abhishek Majumdar | Building, Researching & Writing',
+    title: 'Abhishek Majumdar | Startups, Products and Writing',
     description:
-      'Testing ideas, studying how businesses earn belief, and writing down what I learn.',
+      'Testing startup ideas, building products, and writing about startups, technology and markets.',
     images: ['/og.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  verification: googleVerification
+    ? {
+        google: googleVerification,
+      }
+    : undefined,
+  icons: {
+    icon: '/favicon.svg',
   },
 };
 

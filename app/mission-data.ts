@@ -19,6 +19,8 @@ export const projects = [
       '20K+ organic views from early storytelling',
     ],
     signal: 'Building and validating',
+    path: '/homeplate',
+    detailAction: 'Read the project story',
     href: 'https://homeplate-customer.vercel.app/login',
     action: 'Open HomePlate',
     tone: 'lime',
@@ -36,6 +38,8 @@ export const projects = [
       'Turned user feedback into accessibility improvements',
     ],
     signal: 'Strategy, growth and narrative',
+    path: '/buddy-up',
+    detailAction: 'Read about the work',
     href: 'https://www.buddyup.network/',
     action: 'Visit Buddy Up',
     tone: 'orange',
@@ -52,6 +56,8 @@ export const projects = [
       'One current piece explores Promethee, Goldfish, and productivity',
     ],
     signal: 'Products, behaviour and belief',
+    path: '/writing',
+    detailAction: 'Explore my writing',
     href: 'https://abhishekmaju.substack.com/p/memory-and-work?r=6xkhen',
     action: 'Read the article',
     tone: 'blue',
@@ -68,6 +74,8 @@ export const projects = [
       '“The Potential Paradox” is one of my favourite essays',
     ],
     signal: 'Learning where people can see it',
+    path: '/writing',
+    detailAction: 'Explore my writing',
     href: 'https://substack.com/@abhishekmaju',
     action: 'Read my Substack',
     tone: 'cream',
@@ -81,6 +89,7 @@ export const experiments = [
     status: 'Prototype · In development',
     description:
       'A trust-first career relationship engine that identifies 20 people worth speaking to and drafts thoughtful outreach for the user to review.',
+    path: '/twenty',
     href: 'https://twenty-gamma-ten.vercel.app/',
   },
   {
@@ -89,6 +98,7 @@ export const experiments = [
     status: '50+ users in 2 days',
     description:
       'A goal-planning platform that turns ambitions into actionable phases, habits, and tasks. Built with Base44.',
+    path: null,
     href: 'https://atomicgoals.base44.app',
   },
   {
@@ -97,6 +107,7 @@ export const experiments = [
     status: 'Personal prototype',
     description:
       'A personal tool for tracking calories and protein, adding meals quickly, reviewing daily history, and exporting data.',
+    path: null,
     href: 'https://nutrition-logger-9gzaaj3vg-amaju2005-ctrls-projects.vercel.app/',
   },
 ];

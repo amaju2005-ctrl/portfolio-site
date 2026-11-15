@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -10,6 +11,55 @@ import {
   projects,
 } from './mission-data';
 import { RocketSketch } from './rocket-sketch';
+import { PROFILE_LINKS, SITE_URL } from './site-config';
+
+const profileStructuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: 'Abhishek Majumdar',
+    description:
+      'Abhishek Majumdar tests startup ideas, builds products and writes about startups, technology and markets.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${SITE_URL}/#profile`,
+    url: SITE_URL,
+    name: 'Abhishek Majumdar | Startups, Products and Writing',
+    description:
+      'A portfolio of startup ideas, products, social-impact work and independent writing by Abhishek Majumdar.',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#abhishek-majumdar`,
+      name: 'Abhishek Majumdar',
+      url: SITE_URL,
+      description:
+        'A builder and writer testing startup ideas, studying products and markets, and learning in public.',
+      sameAs: [
+        PROFILE_LINKS.linkedin,
+        PROFILE_LINKS.substack,
+        PROFILE_LINKS.github,
+      ],
+      knowsAbout: [
+        'Startups',
+        'Consumer products',
+        'Artificial intelligence',
+        'Climate technology',
+        'Product research',
+        'Social impact',
+      ],
+    },
+    hasPart: [
+      { '@type': 'WebPage', name: 'HomePlate', url: `${SITE_URL}/homeplate` },
+      { '@type': 'WebPage', name: 'Twenty', url: `${SITE_URL}/twenty` },
+      { '@type': 'WebPage', name: 'Buddy Up', url: `${SITE_URL}/buddy-up` },
+      { '@type': 'WebPage', name: 'Writing', url: `${SITE_URL}/writing` },
+    ],
+  },
+];
 
 export default function Home() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -86,6 +136,15 @@ export default function Home() {
 
   return (
     <main className="mission-site">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profileStructuredData).replace(
+            /</g,
+            '\\u003c',
+          ),
+        }}
+      />
       <div className="flight-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${scrollProgress})` }} />
       </div>
@@ -123,12 +182,11 @@ export default function Home() {
       <header className="mission-hero" id="top">
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="overline">
-            Abhishek Majumdar · Building, researching, writing
-          </p>
+          <p className="overline">Startups · Products · Writing</p>
           <h1>
+            <span className="hero-name">Abhishek Majumdar</span>
             I build
-            <span>to learn.</span>
+            <span className="hero-outline">to learn.</span>
           </h1>
           <p className="hero-deck">
             I test ideas, study how businesses earn belief, and write down what
@@ -294,19 +352,21 @@ export default function Home() {
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  {activeProject.href ? (
-                    <a
-                      href={activeProject.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {activeProject.action} <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <span className="project-link-note">
-                      {activeProject.action}
-                    </span>
-                  )}
+                  <div className="project-actions">
+                    <Link href={activeProject.path}>
+                      {activeProject.detailAction}{' '}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                    {activeProject.href ? (
+                      <a
+                        href={activeProject.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {activeProject.action} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                  </div>
                 </article>
               </div>
             </div>
@@ -323,13 +383,7 @@ export default function Home() {
               <h2>Tools built around real problems.</h2>
               <div className="experiment-stack">
                 {experiments.map((experiment, index) => (
-                  <a
-                    href={experiment.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="experiment-module"
-                    key={experiment.name}
-                  >
+                  <article className="experiment-module" key={experiment.name}>
                     <span className="experiment-number">0{index + 1}</span>
                     <div>
                       <small>
@@ -337,11 +391,23 @@ export default function Home() {
                       </small>
                       <h3>{experiment.name}</h3>
                       <p>{experiment.description}</p>
+                      <div className="experiment-actions">
+                        {experiment.path ? (
+                          <Link href={experiment.path}>Read more →</Link>
+                        ) : null}
+                        <a
+                          href={experiment.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open project ↗
+                        </a>
+                      </div>
                     </div>
                     <span className="module-arrow" aria-hidden="true">
                       ↗
                     </span>
-                  </a>
+                  </article>
                 ))}
               </div>
             </div>
