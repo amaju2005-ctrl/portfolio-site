@@ -80,6 +80,12 @@
   letter-spacing: -0.02em;
 }
 
+.inline-project-link {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .coordinate-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

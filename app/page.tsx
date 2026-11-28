@@ -21,7 +21,7 @@ const profileStructuredData = [
     url: SITE_URL,
     name: 'Abhishek Majumdar',
     description:
-      'Abhishek Majumdar tests startup ideas, builds products and writes about startups, technology and markets.',
+      'Abhishek Majumdar is building Pal, a social planning app for friends, and writes about startups, technology and markets.',
   },
   {
     '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ const profileStructuredData = [
     url: SITE_URL,
     name: 'Abhishek Majumdar | Startups, Products and Writing',
     description:
-      'A portfolio of startup ideas, products, social-impact work and independent writing by Abhishek Majumdar.',
+      'Pal, past projects and independent writing by Abhishek Majumdar.',
     mainEntity: {
       '@type': 'Person',
       '@id': `${SITE_URL}/#abhishek-majumdar`,
@@ -53,11 +53,11 @@ const profileStructuredData = [
       ],
     },
     hasPart: [
+      { '@type': 'WebPage', name: 'Pal', url: `${SITE_URL}/pal` },
       { '@type': 'WebPage', name: 'HomePlate', url: `${SITE_URL}/homeplate` },
       { '@type': 'WebPage', name: 'Twenty', url: `${SITE_URL}/twenty` },
       { '@type': 'WebPage', name: 'Buddy Up', url: `${SITE_URL}/buddy-up` },
       { '@type': 'WebPage', name: 'Writing', url: `${SITE_URL}/writing` },
-      { '@type': 'WebPage', name: 'Pal', url: `${SITE_URL}/pal` },
     ],
   },
 ];
@@ -190,13 +190,13 @@ export default function Home() {
             <span className="hero-outline">to learn.</span>
           </h1>
           <p className="hero-deck">
-            I test ideas, study how businesses earn belief, and write down what
-            I learn.
+            Right now I’m building Pal, an app that helps friends in London find
+            things to do and make a plan together.
           </p>
           <div className="hero-actions">
-            <a className="primary-action" href="#launchpad">
-              See what I&apos;m building <span aria-hidden="true">↓</span>
-            </a>
+            <Link className="primary-action" href="/pal">
+              Explore Pal
+            </Link>
             <a
               className="text-action"
               href="https://substack.com/@abhishekmaju"
@@ -221,7 +221,7 @@ export default function Home() {
           </div>
           <div className="telemetry telemetry-one">
             <span>Building now</span>
-            <strong>HomePlate · PAL</strong>
+            <strong>Pal · London pilot</strong>
           </div>
           <div className="telemetry telemetry-two">
             <span>Interested in</span>
@@ -289,9 +289,13 @@ export default function Home() {
                   returning to one question: what makes an idea worth building?
                 </p>
                 <p>
-                  I test ideas, speak to users, study markets, and write down
-                  what I learn. I care about how businesses earn belief, why
-                  people return, and what gives an idea the right to exist.
+                  With{' '}
+                  <Link className="inline-project-link" href="/pal">
+                    Pal
+                  </Link>
+                  , I’m testing what it takes for a group chat to turn into a
+                  plan people actually follow through on. Then I want to see if
+                  they come back to make a second one.
                 </p>
               </div>
               <div className="coordinate-strip">
@@ -306,11 +310,11 @@ export default function Home() {
             <div className="chapter-meta">
               <span>02</span>
               <p>Projects</p>
-              <small>Selected work</small>
+              <small>Current focus and past work</small>
             </div>
             <div className="chapter-copy">
               <p className="chapter-kicker">Selected work</p>
-              <h2>What I&apos;m building and learning from.</h2>
+              <h2>What I’m building now.</h2>
               <div className="payload-layout">
                 <div
                   className="payload-index"
@@ -377,10 +381,10 @@ export default function Home() {
             <div className="chapter-meta">
               <span>03</span>
               <p>Prototypes</p>
-              <small>Current experiments</small>
+              <small>Other experiments</small>
             </div>
             <div className="chapter-copy">
-              <p className="chapter-kicker">Current experiments</p>
+              <p className="chapter-kicker">Other experiments</p>
               <h2>Tools built around real problems.</h2>
               <div className="experiment-stack">
                 {experiments.map((experiment, index) => (

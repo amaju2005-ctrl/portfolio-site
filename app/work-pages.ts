@@ -191,14 +191,14 @@ export const workPages = {
   },
   pal: {
     path: '/pal',
-    code: 'LAB-04',
+    code: 'NOW',
     eyebrow: 'Prototype · Social planning',
     title: 'Pal',
     status: 'Pilot in London',
     description:
       'Pal helps friends find things to do in London, vote on dates and coordinate who does what and who owes what in one place.',
     introduction:
-      'A prototype for making plans with the people you already know, built around reducing the coordination overhead that stops a plan from ever happening.',
+      'Pal is my main project right now. I’m piloting it in London to see if friends can go from “we should do something” to a plan they’ll actually follow through on.',
     proof: [
       { value: 'London', label: 'Live pilot city' },
       {

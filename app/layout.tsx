@@ -8,14 +8,16 @@ const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
   '93rgvPOVa9HXsbKBNZe4eGSfqnRRtXQJ-ODONtnlv1U';
 
+const siteDescription =
+  'Abhishek Majumdar is building Pal, an app that helps friends in London find things to do and make plans together.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: 'Abhishek Majumdar | Startups, Products and Writing',
     template: '%s | Abhishek Majumdar',
   },
-  description:
-    'Abhishek Majumdar tests startup ideas, builds products including HomePlate and Twenty, and writes about startups, technology and markets.',
+  description: siteDescription,
   alternates: {
     canonical: '/',
   },
@@ -25,14 +27,14 @@ export const metadata: Metadata = {
     'Abhishek Majumdar',
     'startups',
     'product building',
+    'Pal',
     'HomePlate',
     'Twenty',
     'startup writing',
   ],
   openGraph: {
     title: 'Abhishek Majumdar | Startups, Products and Writing',
-    description:
-      'Testing startup ideas, building products, and writing about startups, technology and markets.',
+    description: siteDescription,
     type: 'website',
     url: '/',
     siteName: 'Abhishek Majumdar',
@@ -49,8 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Abhishek Majumdar | Startups, Products and Writing',
-    description:
-      'Testing startup ideas, building products, and writing about startups, technology and markets.',
+    description: siteDescription,
     images: ['/og.png'],
   },
   robots: {

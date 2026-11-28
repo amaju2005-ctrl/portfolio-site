@@ -8,6 +8,23 @@ export const navigation = [
 
 export const projects = [
   {
+    code: 'NOW',
+    name: 'Pal',
+    type: 'Social planning app',
+    description:
+      'My main project right now. Pal helps friends in London find things to do, agree on a date, and keep track of who’s doing what and who owes what.',
+    evidence: [
+      'Discover things to do in London',
+      'Vote on dates and see who’s in',
+      'Join from a link with just your name',
+    ],
+    signal: 'Current focus · London pilot',
+    path: '/pal',
+    detailAction: 'See how Pal works',
+    href: null,
+    tone: 'cream',
+  },
+  {
     code: 'P-01',
     name: 'HomePlate',
     type: 'Founder · Consumer marketplace',
@@ -37,7 +54,7 @@ export const projects = [
       'Supported social growth that increased the following by 300%',
       'Turned user feedback into accessibility improvements',
     ],
-    signal: 'Strategy, growth and narrative',
+    signal: 'Past work · Strategy and growth',
     path: '/buddy-up',
     detailAction: 'Read about the work',
     href: 'https://www.buddyup.network/',
@@ -109,15 +126,6 @@ export const experiments = [
       'A personal tool for tracking calories and protein, adding meals quickly, reviewing daily history, and exporting data.',
     path: null,
     href: 'https://nutrition-logger-9gzaaj3vg-amaju2005-ctrls-projects.vercel.app/',
-  },
-  {
-    code: 'LAB-04',
-    name: 'Pal',
-    status: 'Pilot · London',
-    description:
-      'A social planning app that cuts down on WhatsApp back-and-forth. Discover activities in London, vote on dates, and coordinate who does what and who owes what.',
-    path: '/pal',
-    href: null,
   },
 ];
 
