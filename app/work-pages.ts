@@ -187,6 +187,44 @@ export const workPages = {
         label: 'Visit my Substack',
       },
     ],
+    next: { href: '/pal', label: 'Next: Pal' },
+  },
+  pal: {
+    path: '/pal',
+    code: 'LAB-04',
+    eyebrow: 'Prototype · Social planning',
+    title: 'Pal',
+    status: 'Pilot in London',
+    description:
+      'Pal helps friends find things to do in London, vote on dates and coordinate who does what and who owes what in one place.',
+    introduction:
+      'A prototype for making plans with the people you already know, built around reducing the coordination overhead that stops a plan from ever happening.',
+    proof: [
+      { value: 'London', label: 'Live pilot city' },
+      {
+        value: 'Friend groups',
+        label: 'Built for friends who already know each other',
+      },
+      { value: 'Pilot', label: 'Live with real users' },
+    ],
+    sections: [
+      {
+        label: 'The problem',
+        title: 'Plans fail before they start.',
+        body: 'Getting friends together means answering the same questions across several messages: when is everyone free, who is booking, and who owes what? The answers are easy to lose in a group chat.',
+      },
+      {
+        label: 'The prototype',
+        title: 'One place for the whole plan.',
+        body: 'Pick an activity from curated London listings, vote on dates, see who is in, and keep track of tasks and costs. Pal sends reminders when someone needs to respond. Friends can join from a link using just their name.',
+      },
+      {
+        label: 'The focus now',
+        title: 'Will friends use Pal to make a second plan?',
+        body: 'The test is whether a group can make a plan in Pal without a separate group chat and whether they come back to make a second one.',
+      },
+    ],
+    links: [],
     next: { href: '/homeplate', label: 'Back to HomePlate' },
   },
 } as const satisfies Record<string, WorkPageData>;

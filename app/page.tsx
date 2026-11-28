@@ -57,6 +57,7 @@ const profileStructuredData = [
       { '@type': 'WebPage', name: 'Twenty', url: `${SITE_URL}/twenty` },
       { '@type': 'WebPage', name: 'Buddy Up', url: `${SITE_URL}/buddy-up` },
       { '@type': 'WebPage', name: 'Writing', url: `${SITE_URL}/writing` },
+      { '@type': 'WebPage', name: 'Pal', url: `${SITE_URL}/pal` },
     ],
   },
 ];
@@ -220,7 +221,7 @@ export default function Home() {
           </div>
           <div className="telemetry telemetry-one">
             <span>Building now</span>
-            <strong>HomePlate · Twenty</strong>
+            <strong>HomePlate · PAL</strong>
           </div>
           <div className="telemetry telemetry-two">
             <span>Interested in</span>
@@ -395,13 +396,15 @@ export default function Home() {
                         {experiment.path ? (
                           <Link href={experiment.path}>Read more →</Link>
                         ) : null}
-                        <a
-                          href={experiment.href}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          Open project ↗
-                        </a>
+                        {experiment.href ? (
+                          <a
+                            href={experiment.href}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Open project ↗
+                          </a>
+                        ) : null}
                       </div>
                     </div>
                     <span className="module-arrow" aria-hidden="true">

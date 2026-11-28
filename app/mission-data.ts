@@ -110,6 +110,15 @@ export const experiments = [
     path: null,
     href: 'https://nutrition-logger-9gzaaj3vg-amaju2005-ctrls-projects.vercel.app/',
   },
+  {
+    code: 'LAB-04',
+    name: 'Pal',
+    status: 'Pilot · London',
+    description:
+      'A social planning app that cuts down on WhatsApp back-and-forth. Discover activities in London, vote on dates, and coordinate who does what and who owes what.',
+    path: '/pal',
+    href: null,
+  },
 ];
 
 export const experience = [
