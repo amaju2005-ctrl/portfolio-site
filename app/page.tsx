@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -11,7 +10,7 @@ import {
   projects,
 } from './mission-data';
 import { RocketSketch } from './rocket-sketch';
-import { PROFILE_LINKS, SITE_URL } from './site-config';
+import { PROFILE_LINKS, PROJECT_LINKS, SITE_URL } from './site-config';
 
 const profileStructuredData = [
   {
@@ -52,13 +51,6 @@ const profileStructuredData = [
         'Social impact',
       ],
     },
-    hasPart: [
-      { '@type': 'WebPage', name: 'Pal', url: `${SITE_URL}/pal` },
-      { '@type': 'WebPage', name: 'HomePlate', url: `${SITE_URL}/homeplate` },
-      { '@type': 'WebPage', name: 'Twenty', url: `${SITE_URL}/twenty` },
-      { '@type': 'WebPage', name: 'Buddy Up', url: `${SITE_URL}/buddy-up` },
-      { '@type': 'WebPage', name: 'Writing', url: `${SITE_URL}/writing` },
-    ],
   },
 ];
 
@@ -194,9 +186,9 @@ export default function Home() {
             things to do and make a plan together.
           </p>
           <div className="hero-actions">
-            <Link className="primary-action" href="/pal">
+            <a className="primary-action" href={PROJECT_LINKS.pal}>
               Explore Pal
-            </Link>
+            </a>
             <a
               className="text-action"
               href="https://substack.com/@abhishekmaju"
@@ -290,9 +282,9 @@ export default function Home() {
                 </p>
                 <p>
                   With{' '}
-                  <Link className="inline-project-link" href="/pal">
+                  <a className="inline-project-link" href={PROJECT_LINKS.pal}>
                     Pal
-                  </Link>
+                  </a>
                   , I’m testing what it takes for a group chat to turn into a
                   plan people actually follow through on. Then I want to see if
                   they come back to make a second one.
@@ -358,19 +350,13 @@ export default function Home() {
                     ))}
                   </ul>
                   <div className="project-actions">
-                    <Link href={activeProject.path}>
-                      {activeProject.detailAction}{' '}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                    {activeProject.href ? (
-                      <a
-                        href={activeProject.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {activeProject.action} <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : null}
+                    <a
+                      href={activeProject.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {activeProject.action} <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </article>
               </div>
@@ -397,18 +383,13 @@ export default function Home() {
                       <h3>{experiment.name}</h3>
                       <p>{experiment.description}</p>
                       <div className="experiment-actions">
-                        {experiment.path ? (
-                          <Link href={experiment.path}>Read more →</Link>
-                        ) : null}
-                        {experiment.href ? (
-                          <a
-                            href={experiment.href}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Open project ↗
-                          </a>
-                        ) : null}
+                        <a
+                          href={experiment.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {experiment.action} <span aria-hidden="true">↗</span>
+                        </a>
                       </div>
                     </div>
                     <span className="module-arrow" aria-hidden="true">

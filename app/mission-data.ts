@@ -1,3 +1,5 @@
+import { PROFILE_LINKS, PROJECT_LINKS } from './site-config';
+
 export const navigation = [
   { id: 'launchpad', label: 'About' },
   { id: 'payload', label: 'Projects' },
@@ -19,9 +21,8 @@ export const projects = [
       'Join from a link with just your name',
     ],
     signal: 'Current focus · London pilot',
-    path: '/pal',
-    detailAction: 'See how Pal works',
-    href: null,
+    href: PROJECT_LINKS.pal,
+    action: 'Visit Pal',
     tone: 'cream',
   },
   {
@@ -36,9 +37,7 @@ export const projects = [
       '20K+ organic views from early storytelling',
     ],
     signal: 'Building and validating',
-    path: '/homeplate',
-    detailAction: 'Read the project story',
-    href: 'https://homeplate-customer.vercel.app/login',
+    href: PROJECT_LINKS.homeplate,
     action: 'Open HomePlate',
     tone: 'lime',
   },
@@ -55,9 +54,7 @@ export const projects = [
       'Turned user feedback into accessibility improvements',
     ],
     signal: 'Past work · Strategy and growth',
-    path: '/buddy-up',
-    detailAction: 'Read about the work',
-    href: 'https://www.buddyup.network/',
+    href: PROJECT_LINKS.buddyUp,
     action: 'Visit Buddy Up',
     tone: 'orange',
   },
@@ -73,8 +70,6 @@ export const projects = [
       'One current piece explores Promethee, Goldfish, and productivity',
     ],
     signal: 'Products, behaviour and belief',
-    path: '/writing',
-    detailAction: 'Explore my writing',
     href: 'https://abhishekmaju.substack.com/p/memory-and-work?r=6xkhen',
     action: 'Read the article',
     tone: 'blue',
@@ -91,9 +86,7 @@ export const projects = [
       '“The Potential Paradox” is one of my favourite essays',
     ],
     signal: 'Learning where people can see it',
-    path: '/writing',
-    detailAction: 'Explore my writing',
-    href: 'https://substack.com/@abhishekmaju',
+    href: PROFILE_LINKS.substack,
     action: 'Read my Substack',
     tone: 'cream',
   },
@@ -106,8 +99,8 @@ export const experiments = [
     status: 'Prototype · In development',
     description:
       'A trust-first career relationship engine that identifies 20 people worth speaking to and drafts thoughtful outreach for the user to review.',
-    path: '/twenty',
-    href: 'https://twenty-gamma-ten.vercel.app/',
+    href: PROJECT_LINKS.twenty,
+    action: 'Open Twenty',
   },
   {
     code: 'LAB-02',
@@ -115,8 +108,8 @@ export const experiments = [
     status: '50+ users in 2 days',
     description:
       'A goal-planning platform that turns ambitions into actionable phases, habits, and tasks. Built with Base44.',
-    path: null,
     href: 'https://atomicgoals.base44.app',
+    action: 'Open Atomic Goals',
   },
   {
     code: 'LAB-03',
@@ -124,8 +117,8 @@ export const experiments = [
     status: 'Personal prototype',
     description:
       'A personal tool for tracking calories and protein, adding meals quickly, reviewing daily history, and exporting data.',
-    path: null,
     href: 'https://nutrition-logger-9gzaaj3vg-amaju2005-ctrls-projects.vercel.app/',
+    action: 'Open prototype (sign-in required)',
   },
 ];
 
